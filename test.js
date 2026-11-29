@@ -16,6 +16,27 @@ let companyField = document.getElementById("companyField");
 
 let isRegistering = true;
 
+let User={
+     name:"",
+    email:"",
+    password:"",
+    phone:"",
+    role:"",
+    company:"",
+    constructor(name, email, password, phone, role,company){
+         this.name = name;
+         this.email = email;
+         this.password = password;
+         this.phone = phone;
+         this.role = role;
+         if(company==""){
+             this.company = "NA"
+         }
+         else{
+             this.company = company;
+         }
+    }
+}
 role.addEventListener("click", (e) => {
     if(role.value==="Employer"){
         companyField.hidden=false;
@@ -58,29 +79,52 @@ form.addEventListener("submit", (event) => {
         const email = document.getElementById("email").value;
         const role = document.getElementById("role").value;
         const password = document.getElementById("password").value;
+        const company = document.getElementById("company").value;
 
         console.log({ fullname, email, role, password });
 
-        result.textContent = "Account registration submitted!";
+        fetch("process.php",{
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                fullname: fullname,
+                email: email,
+                role: role,
+                password: password,
+                company: company,
 
-        isRegistering=false;
+            })
+        }).then((response) => { return response.json(); })
+        .then(data => {
 
-        registerFields.hidden = !isRegistering;
-        loginFields.hidden = isRegistering;
 
-        formTitle.textContent = isRegistering ? "Create an Account" : "Welcome Back";
+            if (data.success) {
 
-        formDescription.textContent = isRegistering
-            ? "Join our platform and find your next opportunity."
-            : "Login to access your account.";
+                result.textContent = data.message;
 
-        submitButton.textContent = isRegistering ? "Create Account" : "Login";
+                isRegistering = false;
 
-        switchText.firstChild.textContent = isRegistering ? "Already have an account? " : "Don't have an account? ";
+                registerFields.hidden = true;
+                loginFields.hidden = false;
 
-        switchButton.textContent = isRegistering ? "Login" : "Register";
+                formTitle.textContent = "Welcome Back";
+                formDescription.textContent = "Login to access your account.";
+                submitButton.textContent = "Login";
 
-        result.textContent = "";
+                switchText.firstChild.textContent = "Don't have an account? ";
+                switchButton.textContent = "Register";
+
+            } else {
+
+                result.textContent = data.message;
+                console.log(data.message);
+
+            }
+
+
+        }).catch((error) => {console.log(error)});
 
 
 
