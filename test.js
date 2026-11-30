@@ -53,6 +53,7 @@ switchButton.addEventListener("click", () => {
     registerFields.hidden = !isRegistering;
     loginFields.hidden = isRegistering;
 
+
     formTitle.textContent = isRegistering ? "Create an Account" : "Welcome Back";
 
     formDescription.textContent = isRegistering
@@ -109,6 +110,7 @@ form.addEventListener("submit", (event) => {
                 registerFields.hidden = true;
                 loginFields.hidden = false;
 
+
                 formTitle.textContent = "Welcome Back";
                 formDescription.textContent = "Login to access your account.";
                 submitButton.textContent = "Login";
@@ -133,12 +135,40 @@ form.addEventListener("submit", (event) => {
     } else {
 
         const email = document.getElementById("loginEmail").value;
-        const password = document.getElementById("password").value;
+        const password = document.getElementById("password").value; // Make sure this matches your login password input ID!
 
-        console.log({ email, password });
+        registerFields.hidden = true;
+        loginFields.hidden = false;
 
-        result.textContent = "Login submitted!";
-        window.location.href="index.html";
+        fetch("auth.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                email: email,
+                password: password,
+            })
+        })
+            .then((response) => { return response.json(); })
+            .then(data => {
+                console.log(data.user);// Logs the whole object (including any database error!)
+                if (data.success) {
+                    if (data.user.role === "Job Seeker") {
+                        localStorage.setItem("user", JSON.stringify(data.user));
+
+                        window.location.href="index.html";
+                        //let user = JSON.parse(localStorage.getItem("user"));
+
+                    }else{
+                        localStorage.setItem("user", JSON.stringify(data.user));
+
+                        window.location.href="employer.html";
+                    }
+                }
+            })
+            .catch((error) => { console.log(error); });
+
     }
 
 });
