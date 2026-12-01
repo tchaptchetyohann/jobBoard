@@ -11,7 +11,7 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
 
-    <a class="navbar-brand font-weight-bold" href="index.html">
+    <a class="navbar-brand font-weight-bold" href="employer.html">
         <i class="bi bi-briefcase-fill mr-2"></i> JobBoard
     </a>    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarNavDropdown">
     <span class="navbar-toggler-icon"></span>
@@ -78,19 +78,23 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <form>
+            <div class="modal-body" >
+                <form id="jobSubmission">
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Job name:</label>
+                        <label for="job-name" class="col-form-label">Job name:</label>
                         <input type="text" class="form-control" id="job-name">
                     </div>
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Company name:</label>
-                        <input type="text" class="form-control" id="recipient-name">
+                        <label for="companyName" class="col-form-label">Company name:</label>
+                        <input type="text" class="form-control" id="companyName">
+                    </div>
+                    <div class="form-group">
+                        <label for="joblocation" class="col-form-label">Company location:</label>
+                        <input type="text" class="form-control" id="joblocation">
                     </div>
 
                     <div class="form-group">
-                        <label for="recipient-name" class="col-form-label">Pay:</label>
+                        <label for="pay-salary" class="col-form-label">Pay:</label>
                         <input type="text" class="form-control" id="pay-salary">
                     </div>
                     <div class="form-group">
@@ -101,7 +105,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary">Add</button>
+                <button type="button" class="btn btn-primary" id="addBotton">Add</button>
             </div>
         </div>
     </div>
@@ -109,91 +113,79 @@
 
 
 
-<div class="job-layout" style="width: 85%;">
+<div class="job-layout">
 
-    <div class="d-flex flex-row gap-4">
-
-        <!-- LEFT SIDE: JOB POSTS -->
-        <div class="job-list" >
-
-            <!-- FIRST JOB -->
-            <div class="job-card  text-white p-4 "
-                 style="min-height: auto; border-radius: 10px">
-
-                <span class="badge bg-light text-primary p-2">
-                    Full-time
-                </span>
-
-                <h3 class="fw-bold mt-4">Software Developer</h3>
-
-                <p><i class="bi bi-building"></i> Microsoft</p>
-                <p><i class="bi bi-geo-alt"></i> Toronto, ON</p>
-
-                <div class="mt-4 d-flex justify-content-between align-items-center" >
-                    <span class="fw-bold">$75k - $95k</span>
-                    <button class="btn btn-light rounded-pill ms-3">
-                        more
-                    </button>
-                </div>
-            </div>
-
-            <!-- SECOND JOB -->
-            <div class="job-card text-white p-4">
-
-                <span class="badge bg-light text-primary p-2">
-                    Full-time
-                </span>
-
-                <h3 class="fw-bold mt-4">Java Developer</h3>
-
-                <p><i class="bi bi-building"></i> Google</p>
-                <p><i class="bi bi-geo-alt"></i> Toronto, ON</p>
-
-                <div class="mt-4 ">
-                    <span class="fw-bold">$80k - $100k</span>
-                    <button class="btn btn-light rounded-pill ms-3">
-                        more
-                    </button>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- RIGHT SIDE: JOB DESCRIPTION -->
-        <div class="job-details  text-white p-4 flex-fill d-flex flex-column" style="min-height: 400px; margin: 15px;border-radius: 15px">
-
-            <div class=" details-heard bg-dark text-white p-2 ">
-
-                <span class="badge bg-light text-primary ">
-                    Full-time
-                </span>
-
-                <h3 class="fw-bold mt-3" id="jobTitle">Software Developer</h3>
-
-                <p class="mb-2"><i class="bi bi-building"></i> <span id="company">Microsoft</span>  | <i class="bi bi-geo-alt"></i><span id="location">Toronto, ON</span> </p>
-
-                <div class="mt-1 d-flex justify-content-between align-items-center" >
-                    <span class="fw-bold" id="salary">$75k - $95k</span>
-                </div>
-            </div>
-
-
-
-            <h3 class="fw-bold mt-2">Description</h3>
-            <p class="mt-3">
-                Develop, test and maintain software applications.
-                Collaborate with development teams to build
-                scalable and reliable solutions.
-            </p>
-            <button class="btn btn-light rounded-pill w-100 apply-btn" >
-                Apply
-            </button>
-        </div>
+    <!-- LEFT SIDE: JOB POSTS -->
+    <div class="job-list" id="joblist">
 
     </div>
 
+    <!-- RIGHT SIDE: JOB DESCRIPTION -->
+    <div class="job-details text-white p-4 d-flex flex-column"
+         style="min-height: 400px; margin: 15px; border-radius: 15px">
+
+<!--        <div class="details-heard bg-dark text-white p-2">-->
+
+<!--            <span class="badge bg-light text-primary">-->
+<!--                Full-time-->
+<!--            </span>-->
+
+<!--            <h3 class="fw-bold mt-3" id="jobTitle">Software Developer</h3>-->
+
+<!--            <p class="mb-2">-->
+<!--                <i class="bi bi-building"></i>-->
+<!--                <span id="company">Microsoft</span> |-->
+<!--                <i class="bi bi-geo-alt"></i>-->
+<!--                <span id="location">Toronto, ON</span>-->
+<!--            </p>-->
+
+<!--            <div class="mt-1 d-flex justify-content-between align-items-center">-->
+<!--                <span class="fw-bold" id="salary">$75k - $95k</span>-->
+<!--            </div>-->
+
+<!--        </div>-->
+
+<!--        <h3 class="fw-bold mt-2">Description</h3>-->
+
+<!--        <p class="mt-3">-->
+<!--            Develop, test and maintain software applications.-->
+<!--            Collaborate with development teams to build-->
+<!--            scalable and reliable solutions.-->
+<!--        </p>-->
+
+<!--        <button class="btn btn-light rounded-pill w-100 apply-btn" id="viewbutton">-->
+<!--            view applicants-->
+<!--        </button>-->
+        <div class="container mt-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h3 class="font-weight-bold mb-0">
+                    Applicants
+                </h3>
+
+                <span class="badge badge-light p-2">
+            Candidate Applications
+        </span>
+
+            </div>
+
+            <div id="applicantList">
+
+                <p class="text-muted">
+                    Select a job to view its applicants.
+                </p>
+
+            </div>
+
+        </div>
+
+</div>
 </div>
 
+
+
+<script src="employermanagement.js"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>

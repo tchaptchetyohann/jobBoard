@@ -154,18 +154,20 @@ form.addEventListener("submit", (event) => {
             .then(data => {
                 console.log(data.user);// Logs the whole object (including any database error!)
                 if (data.success) {
-                    if (data.user.role === "Job Seeker") {
+                    if (data.user.Role === "Job Seeker") {
+
                         localStorage.setItem("user", JSON.stringify(data.user));
 
                         window.location.href="index.html";
                         //let user = JSON.parse(localStorage.getItem("user"));
 
-                    }else{
+                    }
+                    else{
                         localStorage.setItem("user", JSON.stringify(data.user));
 
                         window.location.href="employer.html";
                     }
-                }
+                 }
             })
             .catch((error) => { console.log(error); });
 

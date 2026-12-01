@@ -1,8 +1,9 @@
 #searchdiv{
 
 }
+
 body {
-    background-color: #f4f6f9;
+    background-color:#f1f3f6;
     font-family: Arial, sans-serif;
 }
 /*nav */
@@ -81,36 +82,43 @@ body {
     background: #adb5bd;
 }
 /* job posting*/
-.job-layout{
+.job-layout {
     width: 85%;
     margin: 30px auto;
     display: flex;
+    flex-direction: row;
     gap: 25px;
-
 }
-.job-list{
+
+.job-list {
     width: 40%;
     height: 500px;
-    overflow-y:auto;
-    padding-right:8px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding-right: 8px;
 }
-.job-card{
-    background-color: #212529;
-    padding:22px;
-    border-radius:10px;
-    margin-bottom:12px;
-    cursor:pointer;
-    border:2px solid transparent;
-    transition:0.2s ease;
 
+.job-card {
+    background-color: #212529;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s ease;
 }
-.job-card:hover{
-    transform: translate(-3px);
-    background:#343a40;
+
+.job-card:hover {
+    transform: translateY(-3px);
+    background: #343a40;
 }
-.job-details{
+
+.job-details {
+    flex: 1;
     background-color: blue;
 }
+
 .details-heard{
     background-color: #343a40;
     min-height: auto;
@@ -119,4 +127,19 @@ body {
 .apply-btn{
     display: block;
     margin-top: auto;
+}
+#applicantList {
+    background-color: #F1F3F6;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.applicants-container {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.applicants-container h3 {
+    color: #142B4A;
 }
