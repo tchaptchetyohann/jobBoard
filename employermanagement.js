@@ -1,16 +1,17 @@
 
 const form = document.getElementById("jobSubmission");
-
 const addbotton = document.getElementById("addBotton");
-
 const jobList = document.getElementById("joblist");
-
 const applicantList = document.getElementById("applicantList");
-
 let user = JSON.parse(localStorage.getItem("user"));
 
 
 // RETRIEVE JOBS
+
+document.getElementById("accountName").textContent = user.Fullname;
+document.getElementById("accountEmail").textContent = user.Email;
+document.getElementById("accountRole").textContent = user.Role;
+document.getElementById("accountCompany").textContent = user.Company;
 fetch("retrievejobapplied.php", {
     method: "POST",
     headers: {
@@ -25,73 +26,77 @@ fetch("retrievejobapplied.php", {
 
         jobList.innerHTML = "";
 
+        if (!data.user || data.user.length === 0) {
+            jobList.innerHTML = "<p>No jobs available.</p>";
+            return;
+        }
+
         data.user.forEach((job, index) => {
 
             jobList.innerHTML += `
-            <div class="job-card text-white p-4 mb-3"
-     style="min-height: auto; border-radius: 10px;">
+        <div class="job-card text-white p-4 mb-3"
+             style="min-height: auto; border-radius: 10px;">
 
-    <span class="badge badge-light text-primary p-2">
-        Full-time
-    </span>
+            <span class="badge badge-light text-primary p-2">
+                Full-time
+            </span>
 
-    <h3 class="font-weight-bold mt-3">${job.Jobtitle}</h3>
+            <h3 class="font-weight-bold mt-3">${job.Jobtitle}</h3>
 
-    <p class="mb-2">
-        <i class="bi bi-building"></i> ${job.Company}
-    </p>
+            <p class="mb-2">
+                <i class="bi bi-building"></i> ${job.Company}
+            </p>
 
-    <p class="mb-3">
-        <i class="bi bi-geo-alt"></i> ${job.Location}
-    </p>
+            <p class="mb-3">
+                <i class="bi bi-geo-alt"></i> ${job.Location}
+            </p>
 
-    <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex justify-content-between align-items-center">
 
-        <strong>${job.Pay}</strong>
+                <strong>${job.Pay}</strong>
 
-        <div>
-            <button type="button"
-                    class="btn btn-light btn-sm viewbutton mr-2"
-                    data-index="${index}">
-                View Applicants
-            </button>
+                <div>
 
-            <button type="button"
-                    class="btn btn-outline-light btn-sm deletebutton"
-                    data-index="${index}">
-                Delete
-            </button>
+                    <button type="button"
+                            class="btn btn-light btn-sm viewbutton mr-2"
+                            data-index="${index}">
+                        View Applicants
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-light btn-sm deletebutton"
+                            data-index="${index}">
+                        Delete
+                    </button>
+
+                </div>
+
+            </div>
+
         </div>
-
-    </div>
-
-</div>
         `;
 
         });
 
 
-        // VIEW APPLICANTS
+        // BUTTON EVENTS
 
-        const viewbutton = document.querySelectorAll(".viewbutton");
+        jobList.addEventListener("click", function(e) {
 
-        viewbutton.forEach((button) => {
+            let view = e.target.closest(".viewbutton");
 
-            button.addEventListener("click", function() {
+            let del = e.target.closest(".deletebutton");
 
-                let index = this.getAttribute("data-index");
+
+            // VIEW APPLICANTS
+
+            if (view) {
+
+                let index = view.getAttribute("data-index");
 
                 let job = data.user[index];
-                //
-                // document.getElementById("jobTitle").textContent = job.Jobtitle;
-                // document.getElementById("company").textContent = job.Company;
-                // document.getElementById("location").textContent = job.Location;
-                // document.getElementById("salary").textContent = job.Pay;
-                // document.getElementById("description").textContent = job.Jobdescription;
 
-
-                // RETRIEVE APPLICANTS
-                console.log(job.Jobtitle,job.Company);
+                console.log(job.Jobtitle, job.Company);
 
                 applicantList.innerHTML = "<p>Loading applicants...</p>";
 
@@ -110,9 +115,10 @@ fetch("retrievejobapplied.php", {
 
                         applicantList.innerHTML = "";
 
-                        if (!data.user ) {
+                        if (!data.user || data.user.length === 0) {
 
-                            applicantList.innerHTML = "<p>No applicants for this job yet.</p>";
+                            applicantList.innerHTML =
+                                "<p>No applicants for this job yet.</p>";
 
                             return;
                         }
@@ -120,54 +126,114 @@ fetch("retrievejobapplied.php", {
                         data.user.forEach(applicant => {
 
                             applicantList.innerHTML += `
-                        
-<div class="job-card text-white p-4 mb-3"
-     style="border-radius: 10px;">
+                    <div class="job-card text-white p-4 mb-3"
+                         style="border-radius: 10px;">
 
-    <h4 class="font-weight-bold mb-3">
-        ${applicant.Applicant}
-    </h4>
+                        <h4 class="font-weight-bold mb-3">
+                            ${applicant.Applicant}
+                        </h4>
 
-    <p class="mb-2">
-        <i class="bi bi-briefcase"></i> ${applicant.Jobtitle}
-    </p>
+                        <p class="mb-2">
+                            <i class="bi bi-briefcase"></i>
+                            ${applicant.Jobtitle}
+                        </p>
 
-    <p class="mb-3">
-        <i class="bi bi-building"></i> ${applicant.Company}
-    </p>
+                        <p class="mb-3">
+                            <i class="bi bi-building"></i>
+                            ${applicant.Company}
+                        </p>
 
-    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex justify-content-between align-items-center">
 
-        <span class="badge badge-warning p-2">
-            ${applicant.Status}
-        </span>
+                            <span class="badge badge-warning p-2">
+                                ${applicant.Status}
+                            </span>
 
-        <a href="${applicant.Resume}" target="_blank"
-           class="btn btn-light btn-sm">
-            <i class="bi bi-file-earmark-pdf"></i>
-            View Resume
-        </a>
+                            <a href="${applicant.Resume}" target="_blank"
+                               class="btn btn-light btn-sm">
 
-    </div>
+                                <i class="bi bi-file-earmark-pdf"></i>
+                                View Resume
 
-</div>
+                            </a>
 
+                        </div>
+
+                    </div>
                     `;
 
                         });
 
                     })
                     .catch(error => {
+
                         console.log("Applicant Error:", error);
+
+                        applicantList.innerHTML =
+                            "<p>Unable to retrieve applicants.</p>";
+
                     });
 
-            });
+            }
+
+
+            // DELETE JOB
+
+            if (del) {
+
+                let index = del.getAttribute("data-index");
+
+                let job = data.user[index];
+
+                if (!confirm("Are you sure you want to delete this job?")) {
+                    return;
+                }
+
+                fetch("deletejob.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: new URLSearchParams({
+                        companyNames: job.Company,
+                        jobTitle: job.Jobtitle
+                    }),
+                })
+                    .then(response => response.json())
+                    .then(data => {
+
+                        console.log(data);
+
+                        if (data.success) {
+
+                            del.closest(".job-card").remove();
+
+                            data.user.splice(index, 1);
+
+                            console.log("Job deleted successfully");
+
+                        } else {
+
+                            alert(data.message);
+
+                        }
+
+                    })
+                    .catch(error => {
+
+                        console.log("Delete Error:", error);
+
+                    });
+
+            }
 
         });
 
     })
     .catch(error => {
+
         console.log("Job Error:", error);
+
     });
 
 
@@ -188,38 +254,62 @@ addbotton.addEventListener("click", function() {
 
     console.log(jobTitle, companyName, pay, jobdesription);
 
+    if(jobTitle=== ""|| companyName===""||pay===""||jobdesription===""||joblocation===""){
+        alert("Please fill out the fields");
+    }
+    else if(companyName !== user.Company){
 
-    fetch("addjob.php", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded"
-        },
-        body: new URLSearchParams({
-            jobTitle: jobTitle,
-            companyName: companyName,
-            pay: pay,
-            jobdesription: jobdesription,
-            joblocation: joblocation
+        alert("Please enter an invalid companyName");
+    }
+    else{
+        fetch("addjob.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: new URLSearchParams({
+                jobTitle: jobTitle,
+                companyName: companyName,
+                pay: pay,
+                jobdesription: jobdesription,
+                joblocation: joblocation
+            })
         })
-    })
-        .then(response => response.json())
-        .then(data => {
+            .then(response => response.json())
+            .then(data => {
 
-            console.log(data);
+                console.log(data);
 
-            alert(data.message);
+                alert(data.message);
 
-            if (data.success) {
+                if (data.success) {
 
-                form.reset();
+                    form.reset();
 
-                $('#exampleModal').modal('hide');
+                    $('#exampleModal').modal('hide');
 
-            }
+                }
 
-        })
-        .catch(error => {
-            console.log("Error:", error);
-        });
+            })
+            .catch(error => {
+
+                console.log("Error:", error);
+
+            });
+    }
+
+
+
 
 });
+
+
+// LOGOUT
+
+function logout() {
+
+    localStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+}

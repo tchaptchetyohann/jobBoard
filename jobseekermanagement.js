@@ -1,10 +1,3 @@
-// const form = document.getElementById("jobSubmission");
-// let jobTitle=document.getElementById("jobTitle");
-// let companyName = document.getElementById("companyName");
-// let pay=document.getElementById("pay-salary");
-// let jobdesription=document.getElementById("message-text");
-// let location=document.getElementById("location");
-// let addbotton=document.getElementById("addBotton");
 
 let selectedJobTitle = "";
 let selectedCompany = "";
@@ -12,6 +5,11 @@ const jobList=document.getElementById("jobList");
 
 const welcome=document.getElementById("welcome");
 let user = JSON.parse(localStorage.getItem("user"));
+
+document.getElementById("accountName").textContent = user.Fullname;
+document.getElementById("accountEmail").textContent = user.Email;
+document.getElementById("accountRole").textContent = user.Role;
+
 
 welcome.innerHTML = "<h2>WELCOME " + user.Fullname + "</h2>";
 
@@ -141,3 +139,10 @@ applyButton.addEventListener("click", function() {
         });
 
 });
+function logout() {
+
+    localStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+}

@@ -22,6 +22,14 @@ try {
         PDO::ATTR_ERRMODE,
         PDO::ERRMODE_EXCEPTION
     );
+    if (
+        empty($fullname) ||
+        empty($email) ||
+        empty($role)||
+        empty($password)
+    ) {
+        throw new Exception("Missing application information.");
+    }
 
     // 3. Hash the password
     $hashedPassword = password_hash($password, PASSWORD_DEFAULT);

@@ -41,15 +41,18 @@
                 </a>
 
                 <div class="dropdown-menu dropdown-menu-right">
-                    <a class="dropdown-item" href="#">
-                        <i class="bi bi-box-arrow-in-left mr-2"></i>
-                        Logout
-                    </a>
-
-                    <a class="dropdown-item" href="#">
+                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#accountModal">
                         <i class="bi bi-person mr-2"></i>
                         Profile Details
                     </a>
+                    <a class="dropdown-item" href="#" onclick="logout()">
+                        <i class="bi bi-box-arrow-right mr-2"></i>
+                        Logout
+
+                    </a>
+
+
+
                 </div>
             </li>
 
@@ -58,6 +61,43 @@
 
 </nav>
 
+<div class="modal fade" id="accountModal" tabindex="-1" role="dialog">
+
+    <div class="modal-dialog modal-dialog-centered" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Account Details</h5>
+
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <p><strong>Name:</strong> <span id="accountName"></span></p>
+
+                <p><strong>Email:</strong> <span id="accountEmail"></span></p>
+
+                <p><strong>Role:</strong> <span id="accountRole"></span></p>
+
+                <p><strong>Company:</strong> <span id="accountCompany"></span></p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 <div style="height: 30px; text-align: center; margin-top: 20px ">
     <h2> WELCOME </h2>

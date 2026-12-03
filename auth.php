@@ -9,7 +9,12 @@ try {
     // 2. Connect to database
     $conn = new PDO("mysql:host=127.0.0.1;port=3307;dbname=jobboard;charset=utf8mb4", "root", "");
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
+    if (
+        empty($email) ||
+        empty($password)
+    ) {
+        throw new Exception("Missing application information.");
+    }
     // 3. Find the user
     $stmt = $conn->prepare("SELECT * FROM `user` WHERE email = :email");
     $stmt->execute([':email' => $email]);

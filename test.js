@@ -84,49 +84,58 @@ form.addEventListener("submit", (event) => {
 
         console.log({ fullname, email, role, password });
 
-        fetch("process.php",{
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: new URLSearchParams({
-                fullname: fullname,
-                email: email,
-                role: role,
-                password: password,
-                company: company,
+        if (fullname === ""||email===""||role===""||password===""||company==="") {
+            alert("Please enter the required fields");
+        }
+        else{
+            fetch("process.php",{
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    fullname: fullname,
+                    email: email,
+                    role: role,
+                    password: password,
+                    company: company,
 
-            })
-        }).then((response) => { return response.json(); })
-        .then(data => {
-
-
-            if (data.success) {
-
-                result.textContent = data.message;
-
-                isRegistering = false;
-
-                registerFields.hidden = true;
-                loginFields.hidden = false;
+                })
+            }).then((response) => { return response.json(); })
+                .then(data => {
 
 
-                formTitle.textContent = "Welcome Back";
-                formDescription.textContent = "Login to access your account.";
-                submitButton.textContent = "Login";
+                    if (data.success) {
 
-                switchText.firstChild.textContent = "Don't have an account? ";
-                switchButton.textContent = "Register";
+                        result.textContent = data.message;
 
-            } else {
+                        isRegistering = false;
 
-                result.textContent = data.message;
-                console.log(data.message);
-
-            }
+                        registerFields.hidden = true;
+                        loginFields.hidden = false;
 
 
-        }).catch((error) => {console.log(error)});
+                        formTitle.textContent = "Welcome Back";
+                        formDescription.textContent = "Login to access your account.";
+                        submitButton.textContent = "Login";
+
+                        switchText.firstChild.textContent = "Don't have an account? ";
+                        switchButton.textContent = "Register";
+
+                    } else {
+
+                        result.textContent = data.message;
+                        alert(data.message);
+
+                    }
+
+
+                }).catch((error) => {
+                alert(error);
+                console.log(error)});
+        }
+
+
 
 
 
@@ -140,36 +149,43 @@ form.addEventListener("submit", (event) => {
         registerFields.hidden = true;
         loginFields.hidden = false;
 
-        fetch("auth.php", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: new URLSearchParams({
-                email: email,
-                password: password,
+        if(email==="" || password===""){
+            alert("Please enter required field");
+        }
+        else{
+            fetch("auth.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    email: email,
+                    password: password,
+                })
             })
-        })
-            .then((response) => { return response.json(); })
-            .then(data => {
-                console.log(data.user);// Logs the whole object (including any database error!)
-                if (data.success) {
-                    if (data.user.Role === "Job Seeker") {
+                .then((response) => { return response.json(); })
+                .then(data => {
+                    console.log(data.user);// Logs the whole object (including any database error!)
+                    if (data.success) {
+                        if (data.user.Role === "Job Seeker") {
 
-                        localStorage.setItem("user", JSON.stringify(data.user));
+                            localStorage.setItem("user", JSON.stringify(data.user));
 
-                        window.location.href="index.html";
-                        //let user = JSON.parse(localStorage.getItem("user"));
+                            window.location.href="index.html";
+                            //let user = JSON.parse(localStorage.getItem("user"));
 
+                        }
+                        else{
+                            localStorage.setItem("user", JSON.stringify(data.user));
+
+                            window.location.href="employer.html";
+                        }
                     }
-                    else{
-                        localStorage.setItem("user", JSON.stringify(data.user));
+                })
+                .catch((error) => { console.log(error); });
+        }
 
-                        window.location.href="employer.html";
-                    }
-                 }
-            })
-            .catch((error) => { console.log(error); });
+
 
     }
 
